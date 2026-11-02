@@ -1,0 +1,9 @@
+*
+!.gitignore
+!README.md
+!LICENSE
+!AGENTS.md
+!bin/
+!bin/**
+!docs/
+!docs/**
