@@ -1,6 +1,6 @@
 # netrace — the network-racing pen
 
-Everything that measures the estate's network lanes: phone↔PC transfer races,
+Everything that measures the Pens's network lanes: phone↔PC transfer races,
 latency probes, bandwidth matrices. Private product surface:
 **nettrace.mildlyawesome.com** (tailnet-only).
 
