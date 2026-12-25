@@ -1,0 +1,4 @@
+# mise.toml — runtime/language versions for the netrace pen.
+[tools]
+bun = "1.4.5"
+python = "3.14"

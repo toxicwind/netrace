@@ -1,0 +1,32 @@
+{
+  "cluster": "rick-and-morty-api",
+  "race": "first-valid-wins",
+  "allowlist": [
+    {
+      "name": "rickandmortyapi-primary",
+      "base": "https://rickandmortyapi.com/api",
+      "probe": "/character/1",
+      "expect": {"name": "Rick Sanchez"},
+      "latency_s": 0.083,
+      "status": 200,
+      "schema": "canonical"
+    },
+    {
+      "name": "funapi-dev",
+      "base": "https://funapi.dev/api/rickandmorty/v1",
+      "probe": "/characters/1",
+      "expect": {"name": "Rick Sanchez"},
+      "latency_s": 0.262,
+      "status": 200,
+      "schema": "subset-plural",
+      "notes": "list endpoints for characters/episodes/locations 200; item routes only for characters; no auth needed for GET probe"
+    }
+  ],
+  "rejected": [
+    {"name": "rickandmorty.zuplo.io", "reason": "docs SPA only: /api/characters returns text/html 200, item routes 404 HTML; no live REST JSON"},
+    {"name": "api.oanor.dev/rickandmorty-api", "reason": "301 to www.oanor.com marketing 404 page; api.oanor.com is documented host but unauthenticated probe did not return RM JSON"},
+    {"name": "api.zuplo.io/rickandmorty", "reason": "403"}
+  ],
+  "probed_from": "pens",
+  "probed_at": "2026-12-12"
+}

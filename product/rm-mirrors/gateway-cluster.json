@@ -1,0 +1,22 @@
+{
+  "cluster": "rick-and-morty-api",
+  "gateway": "strawberrychips/yongwang",
+  "gateway_url": "http://127.0.0.1:25818",
+  "rm_channel_id": 1125614635,
+  "race_allowlist_file": "/home/toxic/pens/strawberrychips/product/yongwang/src/race-allowlist.json",
+  "allowlist_keys": {
+    "24/7 rick and morty": {"tvgIds": ["24/7 rick and morty", "247_331002"]},
+    "rick and morty": {"sources": ["s388", "s394"]},
+    "us:rick and morty": {"sources": ["s388", "s394"]}
+  },
+  "rest_mirrors": [
+    {"name": "rickandmortyapi-primary", "base": "https://rickandmortyapi.com/api", "probe": "/character/1", "live_probe": "200 OK Rick Sanchez 0.078s (2026-12-12, pens)"},
+    {"name": "funapi-dev", "base": "https://funapi.dev/api/rickandmorty/v1", "probe": "/characters/1", "live_probe": "200 OK Rick Sanchez 0.265s (2026-12-12, pens)"}
+  ],
+  "wire_verdict": "REST mirrors are JSON APIs, not MPEGTS stream legs; yongwang raceLive (mirrors.ts) races only IPTV VirtualChannel mirrors passing race-allowlist tvgIds/sources dimensions. REST bases cannot be added as tvgIds/sources without breaking fail-closed identity. Wired as linked cluster record only; RM stream identity already present in allowlist (above).",
+  "live_verify": {
+    "endpoint": "http://127.0.0.1:25818/live/master/master/1125614635.ts",
+    "result": "DEAD: curl --max-time 25 returned no bytes (code 000/timeout); /api/mirrors?id=1125614635 shows raccoon.bz legs lastErr 'http 502' and 'not-mpegts (0B first=eof)', okRate 0.13-0.19",
+    "probed_at": "2026-12-12"
+  }
+}
