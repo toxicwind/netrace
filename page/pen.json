@@ -1,0 +1,15 @@
+{
+  "id": "netrace",
+  "name": "netrace",
+  "hex": "#22d3ee",
+  "status": "active",
+  "summary": "Network-racing pen: latency probes, bandwidth matrices, and transfer races.",
+  "products": [
+    "blamescope",
+    "netrace-cli",
+    "netrace-surface",
+    "rm-mirrors"
+  ],
+  "agents": [],
+  "domains": []
+}
